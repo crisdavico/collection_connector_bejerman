@@ -78,7 +78,9 @@ def find_customer_rows(
     payload: Any,
     identification: Any,
 ) -> list[Mapping[str, Any]]:
-    """Raw rows of every active customer this query may mean, of any seller.
+    """Raw rows of every customer this query may mean, of any seller.
+
+    Disabled customers match too (``Cliente_Habilitado`` only flags them).
 
     No seller scopes them here: the caller narrows them to its seller's
     customers (by open document or customer master) and keeps only its
@@ -99,7 +101,7 @@ def find_customer_rows(
 
 
 def customer_from_row(row: Mapping[str, Any]) -> dict[str, Any] | None:
-    """Sqlite-raw customer for a raw TABLAS row, or None when disabled."""
+    """Sqlite-raw customer for a raw TABLAS row, or None when it has no code."""
     return _map_customer_row(row)
 
 
@@ -114,7 +116,10 @@ def erp_customer_code(row: Mapping[str, Any]) -> str:
 
 
 def map_customer_rows(payload: Any) -> list[dict[str, Any]]:
-    """Active customers for the snapshot cache, first row wins per trimmed code."""
+    """Every customer for the snapshot cache, first row wins per trimmed code.
+
+    Disabled customers are kept, with ``enabled`` False.
+    """
     rows: list[dict[str, Any]] = []
     seen: set[str] = set()
     for row in as_rows(payload):
@@ -128,14 +133,13 @@ def map_customer_rows(payload: Any) -> list[dict[str, Any]]:
                 "name": mapped["name"],
                 "identification": mapped["identification"],
                 "seller_code": customer_seller_code(row),
+                "enabled": row_is_active(value_by_suffix(row, "Habilitado", "active")),
             }
         )
     return rows
 
 
 def _map_customer_row(row: Mapping[str, Any]) -> dict[str, Any] | None:
-    if not row_is_active(value_by_suffix(row, "Habilitado", "active")):
-        return None
     customer_id = trim_code(
         value_by_suffix(row, "Cliente_Codigo", "id", "customer_code")
     )

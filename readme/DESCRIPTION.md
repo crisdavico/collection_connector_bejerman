@@ -44,12 +44,15 @@ refresh reads, in one session, what the profile reads, and replaces the stored s
 in one transaction (`collection.connector.bejerman.debt`,
 `collection.connector.bejerman.customer`, with each customer's open credit, and
 `collection.connector.bejerman.seller`). A failed refresh keeps the previous snapshot.
-The snapshot rows are read-only and visible only to Collections Users (operators and the
-MCP API user) of the company; plain internal users cannot read them, and administrators
-keep full access. Refresh runs every 4 hours (`ir.cron`) and from **Refresh Debt** for
-administrators and the connector company's Collections Managers. Before the first
-refresh, `list_customers` and `get_customer_debt` fail closed with the generic "not
-configured" error rather than downloading inline.
+Every customer is stored, disabled ones included, with **Enabled in Bejerman**
+(`enabled`) mirroring `Cliente_Habilitado`; it only informs, so a disabled customer and
+its debt are listed and read like any other. The snapshot rows are read-only and visible
+only to Collections Users (operators and the MCP API user) of the company; plain
+internal users cannot read them, and administrators keep full access. Refresh runs every
+4 hours (`ir.cron`) and from **Refresh Debt** for administrators and the connector
+company's Collections Managers. Before the first refresh, `list_customers` and
+`get_customer_debt` fail closed with the generic "not configured" error rather than
+downloading inline.
 
 Sync status: the connector form's **Debt Sync** tab (collections managers and
 administrators) shows when the last successful refresh started and ended, the row counts

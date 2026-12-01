@@ -38,8 +38,8 @@ class TestBejermanMapping(TransactionCase):
         self.assertEqual(mapping.debt_state("2026-02-16", date(2026, 2, 15)), "open")
         self.assertEqual(mapping.debt_state("", date(2026, 2, 15)), "open")
 
-    def test_map_customer_rows_keeps_active_with_seller_code(self):
-        """Customer cache rows are active-only, trimmed, canonical CUIT."""
+    def test_map_customer_rows_keeps_every_customer_flagged(self):
+        """Every customer is cached, trimmed, canonical CUIT, ``enabled`` flagged."""
         rows = self._mapping().map_customer_rows(_CLIENTES)
         self.assertEqual(
             rows,
@@ -49,12 +49,21 @@ class TestBejermanMapping(TransactionCase):
                     "name": "Acme SA",
                     "identification": "20-12345678-9",
                     "seller_code": "E",
+                    "enabled": True,
                 },
                 {
                     "customer_code": "124",
                     "name": "Other Seller Co",
                     "identification": "27-98765432-1",
                     "seller_code": "G",
+                    "enabled": True,
+                },
+                {
+                    "customer_code": "125",
+                    "name": "Inactive Acme",
+                    "identification": "23-00000000-9",
+                    "seller_code": "E",
+                    "enabled": False,
                 },
             ],
         )
@@ -82,7 +91,12 @@ class TestBejermanMapping(TransactionCase):
             Cliente_VendedorCodigo="G",
             Cliente_CUIT="27999888776",
         )
-        inactive = dict(norte, Cliente_Codigo="NS0007", Cliente_Habilitado=False)
+        inactive = dict(
+            norte,
+            Cliente_Codigo="NS0007",
+            Cliente_CUIT="30222333449",
+            Cliente_Habilitado=False,
+        )
         rows = [norte, ambiguous, other, inactive]
         for query in ("30765432109", "30-76543210-9", "NS0160", "ns0160"):
             found = mapping.find_customer_rows(rows, query)
@@ -95,7 +109,8 @@ class TestBejermanMapping(TransactionCase):
         unique = [norte, inactive]
         self.assertEqual(mapping.find_customer_rows(unique, "0160"), [norte])
         self.assertEqual(mapping.find_customer_rows(unique, "160"), [norte])
-        self.assertEqual(mapping.find_customer_rows(rows, "0007"), [])
+        # A disabled customer matches like any other.
+        self.assertEqual(mapping.find_customer_rows(rows, "0007"), [inactive])
 
     def test_queries_decode_json_in_json(self):
         """Query views answer a JSON string holding JSON; decode it once."""

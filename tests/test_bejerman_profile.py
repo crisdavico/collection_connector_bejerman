@@ -116,7 +116,8 @@ class TestBejermanProfile(BejermanTestMixin, TransactionCase):
         self.assertEqual(actions[-1], _SOAPACTION_CIERRE)
         self.assertEqual(len(actions), 3)
         self.assertIn("ObtenerClientes", _call_body(mock_post.call_args_list[1]))
-        self.assertEqual(connector.bejerman_snapshot_customer_count, 2)
+        # Disabled customer 125 is stored too.
+        self.assertEqual(connector.bejerman_snapshot_customer_count, 3)
         self.assertEqual(connector.bejerman_snapshot_debt_count, 1)
         self.assertEqual(connector.bejerman_snapshot_skipped_count, 2)
         self.assertEqual(connector.bejerman_failure_count, 0)
@@ -125,7 +126,7 @@ class TestBejermanProfile(BejermanTestMixin, TransactionCase):
             [(row["id"], row["name"]) for row in sellers], [("E", "Ana Seller")]
         )
         customers = connector._bejerman_list_customers("E")
-        self.assertEqual([row["customer_code"] for row in customers], ["123"])
+        self.assertEqual([row["customer_code"] for row in customers], ["123", "125"])
 
     def test_standard_debt_has_no_untaxed_amount_and_pays_on_the_total(self):
         """No `amount_untaxed`: `collection` falls back to the total."""

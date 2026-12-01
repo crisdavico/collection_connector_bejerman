@@ -5,9 +5,10 @@ from odoo import fields, models
 
 
 class CollectionConnectorBejermanCustomer(models.Model):
-    """Active Bejerman customer cached by the last debt snapshot refresh.
+    """Bejerman customer cached by the last debt snapshot refresh.
 
-    Only enabled customers are stored, so a disabled customer reads as unknown.
+    Every customer is stored, disabled ones included: ``enabled`` only mirrors
+    ``Cliente_Habilitado``, and a disabled customer reads like any other.
     """
 
     _name = "collection.connector.bejerman.customer"
@@ -37,6 +38,8 @@ class CollectionConnectorBejermanCustomer(models.Model):
     # as a positive amount (decision D4). Reads net only the seller's own
     # credit-note rows.
     credit_total = fields.Float(digits=(16, 2))
+    # ``Cliente_Habilitado`` in Bejerman. Informational: reads do not filter it.
+    enabled = fields.Boolean(string="Enabled in Bejerman", default=True)
 
     _connector_code_uniq = models.Constraint(
         "UNIQUE(connector_id, customer_code)",
