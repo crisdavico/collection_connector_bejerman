@@ -4,29 +4,30 @@ Adds connector type `bejerman`. Each ERP read opens a SOAP session over a vendor
 client: Registro, then Ejecutar, then Cierre even when Ejecutar fails. Reads need TABLAS
 `ObtenerClientes` plus the query views of the connector's profile; missing grants fail
 closed. There is no receipt write-back, no MCP, no sample ERP data, and no
-`post_init_hook`; its only menu is the **Bejerman Debt** list. Depends on `collection`
-and `mail`. Requires the `httpx` Python extra. Credentials and connection settings use
-the shared connector form opened by **Configure Connection**. Credentials, endpoint,
-TLS, server paths and the session deadline are Settings-only (`base.group_system`);
-clave is password-masked. Collections Managers can edit company, workstation, branch and
-timeout for their company. Test Connection needs an administrator or a Collections
-Manager of the connector's company. Transient failures are retried up to 3 times with
-exponential backoff and jitter (an HTTP `Retry-After` is honoured, capped at 30 s): the
-read operations on connect errors, timeouts, dropped connections, HTTP 429 and 5xx;
-Registro only when the server cannot have processed it (connect errors, HTTP 429 and
-503), so a lost answer never opens a second ERP session; CierreProceso never. One
-session (login, reads, retries and close) must finish within **Bejerman Deadline (s)**
-(default 900): each request's timeout is capped by the time left and every answer is
-read in chunks against it, so a slowly trickling download is aborted. The HTTP client is
-closed on every path, a failed login included. Faults raise a generic `UserError` with
-no SOAP, Token, URL, user, or clave. Customer listing and customer debt are
-seller-scoped and stay in this addon; `collection` does not call Bejerman. A seller sees
-the customers with at least one open invoice, quotation or credit note of theirs (the
-voucher seller of each document), plus the customers the customer master assigns to
-them, even without debt, so they can load an advance. Of any customer they see only
-their own documents, with only their own credit notes netting the total: a customer
-listed only through the master owes them nothing. Any other customer reads as unknown,
-and so does a query that matches more than one of the seller's customers.
+`post_init_hook`; its menus are the **Bejerman Customers** and **Bejerman Debt** lists,
+under **Collections > Bejerman**. Depends on `collection` and `mail`. Requires the
+`httpx` Python extra. Credentials and connection settings use the shared connector form
+opened by **Configure Connection**. Credentials, endpoint, TLS, server paths and the
+session deadline are Settings-only (`base.group_system`); clave is password-masked.
+Collections Managers can edit company, workstation, branch and timeout for their
+company. Test Connection needs an administrator or a Collections Manager of the
+connector's company. Transient failures are retried up to 3 times with exponential
+backoff and jitter (an HTTP `Retry-After` is honoured, capped at 30 s): the read
+operations on connect errors, timeouts, dropped connections, HTTP 429 and 5xx; Registro
+only when the server cannot have processed it (connect errors, HTTP 429 and 503), so a
+lost answer never opens a second ERP session; CierreProceso never. One session (login,
+reads, retries and close) must finish within **Bejerman Deadline (s)** (default 900):
+each request's timeout is capped by the time left and every answer is read in chunks
+against it, so a slowly trickling download is aborted. The HTTP client is closed on
+every path, a failed login included. Faults raise a generic `UserError` with no SOAP,
+Token, URL, user, or clave. Customer listing and customer debt are seller-scoped and
+stay in this addon; `collection` does not call Bejerman. A seller sees the customers
+with at least one open invoice, quotation or credit note of theirs (the voucher seller
+of each document), plus the customers the customer master assigns to them, even without
+debt, so they can load an advance. Of any customer they see only their own documents,
+with only their own credit notes netting the total: a customer listed only through the
+master owes them nothing. Any other customer reads as unknown, and so does a query that
+matches more than one of the seller's customers.
 
 Profiles: several customers' connectors share one database, and each customer's ERP has
 its own query views. **Bejerman Profile** picks, per connector, the addon that reads the
@@ -70,13 +71,20 @@ in the Add Debt picker and when an allocation snapshots its lines, instead of se
 stale figures. Every debt answer carries `as_of`: the snapshot's refresh time, or the
 read time when a profile reads debt live, shown in the company timezone.
 
-Debt list: **Collections > Bejerman Debt** (Collections Managers only) lists every open
-invoice, quotation and credit note of the snapshot, read-only, with amount and balance
-totals. Credit notes (kind **Credit Note**) carry their negative balance, so the balance
-total nets them; they are listed only and never offered as debt to allocate. It searches
-by customer name or code, seller code and number, filters invoices, quotations, credit
-notes and overdue rows, and groups by customer code, seller code and kind. The customer
-name is read from the customer snapshot of the same refresh, not stored.
+Customer list: **Collections > Bejerman > Bejerman Customers** (Collections Managers
+only) lists every customer of the snapshot, disabled ones included and dimmed,
+read-only, with code, name, identification, seller code, credit total and the Bejerman
+enabled flag. It searches by name, code, identification and seller code, filters
+enabled, disabled and with-credit customers, and groups by seller code.
+
+Debt list: **Collections > Bejerman > Bejerman Debt** (Collections Managers only) lists
+every open invoice, quotation and credit note of the snapshot, read-only, with amount
+and balance totals. Credit notes (kind **Credit Note**) carry their negative balance, so
+the balance total nets them; they are listed only and never offered as debt to allocate.
+It searches by customer name or code, seller code and number, filters invoices,
+quotations, credit notes and overdue rows, and groups by customer code, seller code and
+kind. The customer name is read from the customer snapshot of the same refresh, not
+stored.
 
 Sheets entered in the ERP: receipts are typed into Bejerman by hand. The debt a seller
 sees for a document applied on a sheet is its real open amount (`collection`): it does

@@ -101,6 +101,7 @@ msgstr "Saldo"
 
 #. module: collection_connector_bejerman
 #: model:ir.model.fields.selection,name:collection_connector_bejerman.selection__collection_connector__type__bejerman
+#: model:ir.ui.menu,name:collection_connector_bejerman.menu_bejerman_root
 msgid "Bejerman"
 msgstr ""
 
@@ -123,6 +124,13 @@ msgstr "Empresa de Bejerman"
 #: model:ir.model,name:collection_connector_bejerman.model_collection_connector_bejerman_customer
 msgid "Bejerman Customer Snapshot"
 msgstr "Instantánea de clientes de Bejerman"
+
+#. module: collection_connector_bejerman
+#: model:ir.actions.act_window,name:collection_connector_bejerman.action_bejerman_customer
+#: model:ir.ui.menu,name:collection_connector_bejerman.menu_bejerman_customer
+#: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_customer_list
+msgid "Bejerman Customers"
+msgstr "Clientes Bejerman"
 
 #. module: collection_connector_bejerman
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector__bejerman_deadline
@@ -343,6 +351,13 @@ msgid "Customer code must be unique per connector."
 msgstr "El código de cliente debe ser único por conector."
 
 #. module: collection_connector_bejerman
+#: model_terms:ir.actions.act_window,help:collection_connector_bejerman.action_bejerman_customer
+msgid ""
+"Customers appear here after the connector refreshes them from Bejerman."
+msgstr ""
+"Los clientes aparecen aquí cuando el conector los actualiza desde Bejerman."
+
+#. module: collection_connector_bejerman
 #. odoo-python
 #: code:addons/collection_connector_bejerman/models/collection_connector.py:0
 msgid "Debt Snapshot Refreshed"
@@ -375,6 +390,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_collection_connector_form_bejerman
 msgid "Disable seller"
 msgstr "Deshabilitar vendedor"
+
+#. module: collection_connector_bejerman
+#: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_customer_search
+msgid "Disabled"
+msgstr "Deshabilitado"
 
 #. module: collection_connector_bejerman
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector__display_name
@@ -410,8 +430,14 @@ msgstr "Habilitar vendedor"
 
 #. module: collection_connector_bejerman
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_seller__is_enabled
+#: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_customer_search
 msgid "Enabled"
 msgstr "Habilitado"
+
+#. module: collection_connector_bejerman
+#: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_customer__enabled
+msgid "Enabled in Bejerman"
+msgstr "Habilitado en Bejerman"
 
 #. module: collection_connector_bejerman
 #: model:ir.model.fields.selection,name:collection_connector_bejerman.selection__collection_connector_bejerman_seller_enable__user_mode__existing
@@ -608,6 +634,11 @@ msgid "Next Activity Type"
 msgstr "Siguiente tipo de actividad"
 
 #. module: collection_connector_bejerman
+#: model_terms:ir.actions.act_window,help:collection_connector_bejerman.action_bejerman_customer
+msgid "No customers in the Bejerman snapshot"
+msgstr "No hay clientes en la instantánea de Bejerman"
+
+#. module: collection_connector_bejerman
 #: model_terms:ir.actions.act_window,help:collection_connector_bejerman.action_bejerman_debt
 msgid "No debt in the Bejerman snapshot"
 msgstr "No hay deuda en la instantánea de Bejerman"
@@ -709,12 +740,18 @@ msgid "Scheduled refreshes that failed since the last successful one."
 msgstr "Actualizaciones programadas que fallaron desde la última exitosa."
 
 #. module: collection_connector_bejerman
+#: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_customer_search
+msgid "Search Bejerman Customers"
+msgstr "Buscar clientes de Bejerman"
+
+#. module: collection_connector_bejerman
 #: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_debt_search
 msgid "Search Bejerman Debt"
 msgstr "Buscar deuda de Bejerman"
 
 #. module: collection_connector_bejerman
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_seller_enable__seller_id
+#: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_customer_search
 msgid "Seller"
 msgstr "Vendedor"
 
@@ -898,6 +935,7 @@ msgstr "Este usuario ya está vinculado al vendedor %(code)s."
 
 #. module: collection_connector_bejerman
 #: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_debt_list
+#: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_customer_list
 msgid "Total"
 msgstr ""
 
@@ -950,6 +988,11 @@ msgid ""
 msgstr ""
 "Qué módulo propio del cliente lee la deuda de este conector. Estándar solo "
 "lee los clientes y no tiene origen de deuda."
+
+#. module: collection_connector_bejerman
+#: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_customer_search
+msgid "With Credit"
+msgstr "Con crédito"
 
 #. module: collection_connector_bejerman
 #. odoo-python

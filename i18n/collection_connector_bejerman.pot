@@ -96,6 +96,7 @@ msgstr ""
 
 #. module: collection_connector_bejerman
 #: model:ir.model.fields.selection,name:collection_connector_bejerman.selection__collection_connector__type__bejerman
+#: model:ir.ui.menu,name:collection_connector_bejerman.menu_bejerman_root
 msgid "Bejerman"
 msgstr ""
 
@@ -117,6 +118,13 @@ msgstr ""
 #. module: collection_connector_bejerman
 #: model:ir.model,name:collection_connector_bejerman.model_collection_connector_bejerman_customer
 msgid "Bejerman Customer Snapshot"
+msgstr ""
+
+#. module: collection_connector_bejerman
+#: model:ir.actions.act_window,name:collection_connector_bejerman.action_bejerman_customer
+#: model:ir.ui.menu,name:collection_connector_bejerman.menu_bejerman_customer
+#: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_customer_list
+msgid "Bejerman Customers"
 msgstr ""
 
 #. module: collection_connector_bejerman
@@ -334,6 +342,12 @@ msgid "Customer code must be unique per connector."
 msgstr ""
 
 #. module: collection_connector_bejerman
+#: model_terms:ir.actions.act_window,help:collection_connector_bejerman.action_bejerman_customer
+msgid ""
+"Customers appear here after the connector refreshes them from Bejerman."
+msgstr ""
+
+#. module: collection_connector_bejerman
 #. odoo-python
 #: code:addons/collection_connector_bejerman/models/collection_connector.py:0
 msgid "Debt Snapshot Refreshed"
@@ -361,6 +375,11 @@ msgstr ""
 #. module: collection_connector_bejerman
 #: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_collection_connector_form_bejerman
 msgid "Disable seller"
+msgstr ""
+
+#. module: collection_connector_bejerman
+#: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_customer_search
+msgid "Disabled"
 msgstr ""
 
 #. module: collection_connector_bejerman
@@ -397,7 +416,13 @@ msgstr ""
 
 #. module: collection_connector_bejerman
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_seller__is_enabled
+#: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_customer_search
 msgid "Enabled"
+msgstr ""
+
+#. module: collection_connector_bejerman
+#: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_customer__enabled
+msgid "Enabled in Bejerman"
 msgstr ""
 
 #. module: collection_connector_bejerman
@@ -595,6 +620,11 @@ msgid "Next Activity Type"
 msgstr ""
 
 #. module: collection_connector_bejerman
+#: model_terms:ir.actions.act_window,help:collection_connector_bejerman.action_bejerman_customer
+msgid "No customers in the Bejerman snapshot"
+msgstr ""
+
+#. module: collection_connector_bejerman
 #: model_terms:ir.actions.act_window,help:collection_connector_bejerman.action_bejerman_debt
 msgid "No debt in the Bejerman snapshot"
 msgstr ""
@@ -692,12 +722,18 @@ msgid "Scheduled refreshes that failed since the last successful one."
 msgstr ""
 
 #. module: collection_connector_bejerman
+#: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_customer_search
+msgid "Search Bejerman Customers"
+msgstr ""
+
+#. module: collection_connector_bejerman
 #: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_debt_search
 msgid "Search Bejerman Debt"
 msgstr ""
 
 #. module: collection_connector_bejerman
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_seller_enable__seller_id
+#: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_customer_search
 msgid "Seller"
 msgstr ""
 
@@ -861,6 +897,7 @@ msgstr ""
 
 #. module: collection_connector_bejerman
 #: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_debt_list
+#: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_customer_list
 msgid "Total"
 msgstr ""
 
@@ -906,6 +943,11 @@ msgstr ""
 msgid ""
 "Which customer-specific addon reads this connector's debt. Standard reads "
 "customers only and has no debt source."
+msgstr ""
+
+#. module: collection_connector_bejerman
+#: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_customer_search
+msgid "With Credit"
 msgstr ""
 
 #. module: collection_connector_bejerman

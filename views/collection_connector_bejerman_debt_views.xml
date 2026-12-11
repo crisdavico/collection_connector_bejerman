@@ -93,9 +93,9 @@
     <menuitem
     id="menu_bejerman_debt"
     name="Bejerman Debt"
-    parent="collection.menu_collection_root"
+    parent="menu_bejerman_root"
     action="action_bejerman_debt"
-    sequence="40"
+    sequence="20"
     groups="collection.group_collection_manager"
   />
 </odoo>
