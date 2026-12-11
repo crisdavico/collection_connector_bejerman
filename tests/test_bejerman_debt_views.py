@@ -41,7 +41,8 @@ class TestBejermanDebtViews(BejermanTestMixin, TransactionCase):
         user = self._create_user("debt_user", _USER)
         self.assertEqual(self.menu.group_ids, self.env.ref(_MANAGER))
         self.assertEqual(
-            self.menu.parent_id, self.env.ref("collection.menu_collection_root")
+            self.menu.parent_id,
+            self.env.ref("collection_connector_bejerman.menu_bejerman_root"),
         )
         self.assertEqual(self.menu.action, self.action)
         self.assertTrue(self.menu.group_ids & manager.all_group_ids)

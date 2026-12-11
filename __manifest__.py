@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 {
     "name": "Collections Bejerman Connector",
-    "version": "19.0.2.1.0",
+    "version": "19.0.2.2.0",
     "category": "Sales/CRM",
     "summary": "Read-only Bejerman seller, customer, and debt source for Collections",
     "author": "Seedian",
@@ -16,6 +16,7 @@
         "security/collection_connector_bejerman_security.xml",
         "views/collection_connector_bejerman_seller_enable_views.xml",
         "views/collection_connector_views.xml",
+        "views/collection_connector_bejerman_customer_views.xml",
         "views/collection_connector_bejerman_debt_views.xml",
         "data/ir_cron.xml",
         "data/mail_activity_type_data.xml",

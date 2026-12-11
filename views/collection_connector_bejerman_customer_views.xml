@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_bejerman_customer_list" model="ir.ui.view">
+        <field name="name">collection.connector.bejerman.customer.list</field>
+        <field name="model">collection.connector.bejerman.customer</field>
+        <field name="arch" type="xml">
+            <list
+        string="Bejerman Customers"
+        create="false"
+        edit="false"
+        delete="false"
+        decoration-muted="not enabled"
+      >
+                <field name="customer_code" />
+                <field name="name" />
+                <field name="identification" />
+                <field name="seller_code" />
+                <field name="credit_total" sum="Total" />
+                <field name="enabled" widget="boolean" />
+                <field name="connector_id" optional="hide" />
+                <field
+          name="company_id"
+          optional="hide"
+          groups="base.group_multi_company"
+        />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_bejerman_customer_search" model="ir.ui.view">
+        <field name="name">collection.connector.bejerman.customer.search</field>
+        <field name="model">collection.connector.bejerman.customer</field>
+        <field name="arch" type="xml">
+            <search string="Search Bejerman Customers">
+                <field name="name" />
+                <field name="customer_code" />
+                <field name="identification" />
+                <field name="seller_code" />
+                <filter
+          name="enabled"
+          string="Enabled"
+          domain="[('enabled', '=', True)]"
+        />
+                <filter
+          name="disabled"
+          string="Disabled"
+          domain="[('enabled', '=', False)]"
+        />
+                <separator />
+                <filter
+          name="with_credit"
+          string="With Credit"
+          domain="[('credit_total', '>', 0)]"
+        />
+                <group>
+                    <filter
+            name="group_seller"
+            string="Seller"
+            context="{'group_by': 'seller_code'}"
+          />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_bejerman_customer" model="ir.actions.act_window">
+        <field name="name">Bejerman Customers</field>
+        <field name="res_model">collection.connector.bejerman.customer</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="view_bejerman_customer_search" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">
+                No customers in the Bejerman snapshot
+            </p>
+            <p>
+                Customers appear here after the connector refreshes them from Bejerman.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+    id="menu_bejerman_root"
+    name="Bejerman"
+    parent="collection.menu_collection_root"
+    sequence="40"
+    groups="collection.group_collection_manager"
+  />
+    <menuitem
+    id="menu_bejerman_customer"
+    name="Bejerman Customers"
+    parent="menu_bejerman_root"
+    action="action_bejerman_customer"
+    sequence="10"
+    groups="collection.group_collection_manager"
+  />
+</odoo>
