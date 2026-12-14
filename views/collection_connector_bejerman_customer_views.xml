@@ -5,6 +5,7 @@
         <field name="model">collection.connector.bejerman.customer</field>
         <field name="arch" type="xml">
             <list
+        limit="120"
         string="Bejerman Customers"
         create="false"
         edit="false"
