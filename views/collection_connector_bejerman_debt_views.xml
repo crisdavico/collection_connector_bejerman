@@ -4,7 +4,13 @@
         <field name="name">collection.connector.bejerman.debt.list</field>
         <field name="model">collection.connector.bejerman.debt</field>
         <field name="arch" type="xml">
-            <list string="Bejerman Debt" create="false" edit="false" delete="false">
+            <list
+        limit="120"
+        string="Bejerman Debt"
+        create="false"
+        edit="false"
+        delete="false"
+      >
                 <field name="customer_code" />
                 <field name="customer_name" />
                 <field name="seller_code" />

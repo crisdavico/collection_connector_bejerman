@@ -112,7 +112,7 @@
           invisible="type != 'bejerman'"
         >
                     <field name="bejerman_seller_ids">
-                        <list create="0" delete="0" edit="0">
+                        <list limit="120" create="0" delete="0" edit="0">
                             <field name="seller_code" />
                             <field name="name" />
                             <field name="user_id" />
