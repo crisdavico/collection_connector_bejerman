@@ -15,6 +15,7 @@ from odoo.tools.translate import _
 from odoo.addons.collection.models.collection_common import (
     COLLECTION_MANAGER_GROUP,
     ConnectorDataStaleError,
+    bullet_list,
     is_privileged,
     privileged,
 )
@@ -216,7 +217,11 @@ class CollectionConnectorBejerman(models.Model):
         for connector in self:
             if connector.bejerman_snapshot_max_age_hours < 1:
                 raise ValidationError(
-                    _("The maximum debt age must be at least one hour.")
+                    _(
+                        "The maximum debt age is too short: with less than one hour, "
+                        "no debt would be shown.\n\n"
+                        "Enter one hour or more."
+                    )
                 )
 
     @api.model_create_multi
@@ -235,7 +240,13 @@ class CollectionConnectorBejerman(models.Model):
     @api.model
     @api.private
     def _bejerman_raise_snapshot_status_locked(self):
-        raise UserError(_("The Bejerman snapshot status is only updated by a refresh."))
+        raise UserError(
+            _(
+                "The debt update status cannot be edited because each update "
+                "records it.\n\n"
+                "Use the Refresh Debt button to update it."
+            )
+        )
 
     @api.private
     def _bejerman_today(self):
@@ -250,7 +261,13 @@ class CollectionConnectorBejerman(models.Model):
 
     @api.private
     def _bejerman_misconfigured(self):
-        raise UserError(_("The collection connector is not configured."))
+        raise UserError(
+            _(
+                "The collection connector is not set up yet.\n\n"
+                "Choose its type and complete its connection data in the "
+                "collection settings."
+            )
+        )
 
     @api.private
     def _bejerman_build_settings(self):
@@ -302,9 +319,10 @@ class CollectionConnectorBejerman(models.Model):
         if missing:
             raise UserError(
                 _(
-                    "The Bejerman connector is not configured. "
-                    "Missing settings: %(settings)s.",
-                    settings=", ".join(missing),
+                    "The Bejerman connector cannot connect because these settings "
+                    "are missing:\n%(settings)s\n\n"
+                    "Complete them in the connector settings and try again.",
+                    settings=bullet_list(missing),
                 )
             )
         try:
@@ -312,8 +330,30 @@ class CollectionConnectorBejerman(models.Model):
         except BejermanConfigError as exc:
             # Config errors carry fixed texts that never quote a value.
             raise UserError(
-                _("The Bejerman settings are not valid: %(reason)s.", reason=str(exc))
+                _(
+                    "The Bejerman settings are not valid: %(reason)s\n\n"
+                    "Correct that setting and try again.",
+                    reason=self._bejerman_config_reason(str(exc)),
+                )
             ) from None
+
+    @api.model
+    @api.private
+    def _bejerman_config_reason(self, text):
+        """Translated reason of a ``BejermanConfigError`` (the service has no Odoo)."""
+        reasons = {
+            "WS URL has no hostname": _("the WS URL has no server name."),
+            "Unsupported URL scheme; use https": _("the WS URL must start with https."),
+            "HTTP requires bejerman_allow_insecure": _(
+                "the WS URL uses HTTP, and insecure connections are not allowed."
+            ),
+            "Deadline must be positive": _("the time limit must be greater than zero."),
+            "At least one attempt is required": _("at least one attempt is required."),
+            "CA bundle is not a readable file": _(
+                "the certificate file cannot be read."
+            ),
+        }
+        return reasons.get(text, text)
 
     @api.private
     def _bejerman_test_failed(self, stage, exc, host):
@@ -326,22 +366,27 @@ class CollectionConnectorBejerman(models.Model):
         )
         if isinstance(exc, BejermanTransportError):
             message = _(
-                "Could not reach the Bejerman server at %(host)s. "
-                "Check the WS URL, the network connection and the certificate "
-                "settings.",
+                "The Bejerman server at %(host)s could not be reached.\n\n"
+                "Check the WS URL, the network connection and the "
+                "certificate settings.",
                 host=host,
             )
         elif stage == "login":
             message = _(
-                "Bejerman rejected the login. "
+                "Bejerman rejected the login.\n\n"
                 "Check the user, password, company and workstation."
             )
         elif stage == "customers":
             message = _(
-                "Connected to Bejerman, but the customer list could not be read."
+                "Bejerman accepted the login, but the customer list could "
+                "not be read.\n\n"
+                "Check that the Bejerman user is allowed to read customers."
             )
         else:
-            message = _("Bejerman answered, but the session could not be closed.")
+            message = _(
+                "Bejerman answered, but the session could not be closed.\n\n"
+                "Try again in a few minutes."
+            )
         raise UserError(message) from None
 
     @api.private
@@ -374,8 +419,10 @@ class CollectionConnectorBejerman(models.Model):
         )
         error = UserError(
             _(
-                "The Bejerman debt snapshot could not be refreshed. "
-                "The previous snapshot was kept."
+                "The debt could not be updated because Bejerman did not "
+                "return it correctly. The previous debt was kept.\n\n"
+                "Use the Test Connection button to find the problem, then "
+                "refresh the debt again."
             )
         )
         error.bejerman_reason = reason or failure_reason(exc)
@@ -386,8 +433,10 @@ class CollectionConnectorBejerman(models.Model):
         """Always raises: the standard profile has no debt source."""
         raise UserError(
             _(
-                "The Bejerman connector has no debt source. "
-                "Choose the Bejerman profile of its customer."
+                "This connector cannot read debts because the standard "
+                "Bejerman profile has no debt source.\n\n"
+                "Choose the customer's own Bejerman profile in the connector "
+                "settings."
             )
         )
 
@@ -582,7 +631,12 @@ class CollectionConnectorBejerman(models.Model):
         """Refresh only after checking management access to this company."""
         self._check_collection_management_access()
         if self.type != "bejerman":
-            raise UserError(_("The requested connector operation is not available."))
+            raise UserError(
+                _(
+                    "This connector does not support that operation.\n\n"
+                    "Check the connector type in the collection settings."
+                )
+            )
         # Credentials and server paths remain system-only; elevation is limited
         # to this checked connector and the fixed refresh operation.
         self.sudo()._bejerman_refresh_snapshot()
@@ -655,8 +709,9 @@ class CollectionConnectorBejerman(models.Model):
             raise ConnectorDataStaleError(
                 _(
                     "The customer debt is out of date: the last Bejerman update "
-                    "is older than %(hours)s hours. Ask a collections manager to "
-                    "check the Bejerman connection.",
+                    "is older than %(hours)s hours.\n\n"
+                    "Ask a Collections Manager to check the Bejerman connection "
+                    "and refresh the debt.",
                     hours=hours,
                 )
             )

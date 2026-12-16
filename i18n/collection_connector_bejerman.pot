@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 17:51+0000\n"
-"PO-Revision-Date: 2026-10-23 17:51+0000\n"
+"POT-Creation-Date: 2026-12-16 13:32+0000\n"
+"PO-Revision-Date: 2026-12-16 13:32+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -25,28 +25,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
 msgid ""
-"%(user)s does not belong to %(company)s. An administrator must give the user"
-" access to the company before it can be enabled."
-msgstr ""
-
-#. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
-msgid "A name is required to create the user."
-msgstr ""
-
-#. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
-msgid "A seller phone is required."
-msgstr ""
-
-#. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
-msgid ""
-"A user with login %(login)s already exists. Pick it as an existing user "
-"instead."
+"%(user)s cannot be enabled because they have no access to %(company)s.\n"
+"\n"
+"Ask an administrator to give them access to the company."
 msgstr ""
 
 #. module: collection_connector_bejerman
@@ -82,6 +63,22 @@ msgstr ""
 #. module: collection_connector_bejerman
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_debt__amount
 msgid "Amount"
+msgstr ""
+
+#. module: collection_connector_bejerman
+#: model:ir.model.constraint,message:collection_connector_bejerman.constraint_collection_connector_bejerman_customer_connector_code_uniq
+msgid ""
+"Another customer of this connector already has this code.\n"
+"\n"
+"Use the existing customer."
+msgstr ""
+
+#. module: collection_connector_bejerman
+#: model:ir.model.constraint,message:collection_connector_bejerman.constraint_collection_connector_bejerman_seller_connector_code_uniq
+msgid ""
+"Another seller of this connector already has this code.\n"
+"\n"
+"Use the existing seller."
 msgstr ""
 
 #. module: collection_connector_bejerman
@@ -197,7 +194,19 @@ msgstr ""
 #. module: collection_connector_bejerman
 #. odoo-python
 #: code:addons/collection_connector_bejerman/models/collection_connector.py:0
-msgid "Bejerman answered, but the session could not be closed."
+msgid ""
+"Bejerman accepted the login, but the customer list could not be read.\n"
+"\n"
+"Check that the Bejerman user is allowed to read customers."
+msgstr ""
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
+msgid ""
+"Bejerman answered, but the session could not be closed.\n"
+"\n"
+"Try again in a few minutes."
 msgstr ""
 
 #. module: collection_connector_bejerman
@@ -209,8 +218,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/collection_connector_bejerman/models/collection_connector.py:0
 msgid ""
-"Bejerman rejected the login. Check the user, password, company and "
-"workstation."
+"Bejerman rejected the login.\n"
+"\n"
+"Check the user, password, company and workstation."
 msgstr ""
 
 #. module: collection_connector_bejerman
@@ -245,23 +255,11 @@ msgid "Commission %"
 msgstr ""
 
 #. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
-msgid "Commission percent must be between 0 and 100."
-msgstr ""
-
-#. module: collection_connector_bejerman
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_customer__company_id
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_debt__company_id
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_seller__company_id
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_seller_enable__company_id
 msgid "Company"
-msgstr ""
-
-#. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
-msgid "Connected to Bejerman, but the customer list could not be read."
 msgstr ""
 
 #. module: collection_connector_bejerman
@@ -274,14 +272,6 @@ msgstr ""
 #. module: collection_connector_bejerman
 #: model:ir.model.fields.selection,name:collection_connector_bejerman.selection__collection_connector__bejerman_last_failure_reason__connection
 msgid "Could not reach the Bejerman server"
-msgstr ""
-
-#. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
-msgid ""
-"Could not reach the Bejerman server at %(host)s. Check the WS URL, the "
-"network connection and the certificate settings."
 msgstr ""
 
 #. module: collection_connector_bejerman
@@ -334,11 +324,6 @@ msgstr ""
 #. module: collection_connector_bejerman
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_debt__customer_name
 msgid "Customer Name"
-msgstr ""
-
-#. module: collection_connector_bejerman
-#: model:ir.model.constraint,message:collection_connector_bejerman.constraint_collection_connector_bejerman_customer_connector_code_uniq
-msgid "Customer code must be unique per connector."
 msgstr ""
 
 #. module: collection_connector_bejerman
@@ -433,11 +418,6 @@ msgstr ""
 #. module: collection_connector_bejerman
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_debt__external_invoice_id
 msgid "External Invoice"
-msgstr ""
-
-#. module: collection_connector_bejerman
-#: model:ir.model.constraint,message:collection_connector_bejerman.constraint_collection_connector_bejerman_debt_connector_invoice_uniq
-msgid "External invoice id must be unique per connector."
 msgstr ""
 
 #. module: collection_connector_bejerman
@@ -630,6 +610,15 @@ msgid "No debt in the Bejerman snapshot"
 msgstr ""
 
 #. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
+msgid ""
+"No user was chosen for this seller.\n"
+"\n"
+"Choose the Odoo user to enable."
+msgstr ""
+
+#. module: collection_connector_bejerman
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_debt__number
 msgid "Number"
 msgstr ""
@@ -662,7 +651,10 @@ msgstr ""
 #. module: collection_connector_bejerman
 #. odoo-python
 #: code:addons/collection_connector_bejerman/models/collection_connector_bejerman_seller.py:0
-msgid "Only administrators and Collections Managers can do this."
+msgid ""
+"Only administrators and Collections Managers can manage the Bejerman sellers.\n"
+"\n"
+"Ask one of them to do it."
 msgstr ""
 
 #. module: collection_connector_bejerman
@@ -678,12 +670,6 @@ msgstr ""
 #. module: collection_connector_bejerman
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_seller_enable__phone
 msgid "Phone"
-msgstr ""
-
-#. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
-msgid "Pick the user to enable."
 msgstr ""
 
 #. module: collection_connector_bejerman
@@ -734,6 +720,7 @@ msgstr ""
 #. module: collection_connector_bejerman
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_seller_enable__seller_id
 #: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_customer_search
+#: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_debt_search
 msgid "Seller"
 msgstr ""
 
@@ -748,11 +735,6 @@ msgstr ""
 #. module: collection_connector_bejerman
 #: model:ir.model.fields,help:collection_connector_bejerman.field_collection_connector_bejerman_seller_enable__phone
 msgid "Seller WhatsApp number, written on the user's partner."
-msgstr ""
-
-#. module: collection_connector_bejerman
-#: model:ir.model.constraint,message:collection_connector_bejerman.constraint_collection_connector_bejerman_seller_connector_code_uniq
-msgid "Seller code must be unique per connector."
 msgstr ""
 
 #. module: collection_connector_bejerman
@@ -783,23 +765,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/collection_connector_bejerman/models/collection_connector.py:0
 msgid ""
-"The Bejerman connector has no debt source. Choose the Bejerman profile of "
-"its customer."
-msgstr ""
-
-#. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
-msgid ""
-"The Bejerman connector is not configured. Missing settings: %(settings)s."
-msgstr ""
-
-#. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
-msgid ""
-"The Bejerman debt snapshot could not be refreshed. The previous snapshot was"
-" kept."
+"The Bejerman connector cannot connect because these settings are missing:\n"
+"%(settings)s\n"
+"\n"
+"Complete them in the connector settings and try again."
 msgstr ""
 
 #. module: collection_connector_bejerman
@@ -818,6 +787,15 @@ msgid ""
 msgstr ""
 
 #. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
+msgid ""
+"The Bejerman server at %(host)s could not be reached.\n"
+"\n"
+"Check the WS URL, the network connection and the certificate settings."
+msgstr ""
+
+#. module: collection_connector_bejerman
 #: model:ir.model.fields.selection,name:collection_connector_bejerman.selection__collection_connector__bejerman_last_failure_reason__timeout
 msgid "The Bejerman server took too long"
 msgstr ""
@@ -825,19 +803,25 @@ msgstr ""
 #. module: collection_connector_bejerman
 #. odoo-python
 #: code:addons/collection_connector_bejerman/models/collection_connector.py:0
-msgid "The Bejerman settings are not valid: %(reason)s."
+msgid ""
+"The Bejerman settings are not valid: %(reason)s\n"
+"\n"
+"Correct that setting and try again."
 msgstr ""
 
 #. module: collection_connector_bejerman
 #. odoo-python
 #: code:addons/collection_connector_bejerman/models/collection_connector.py:0
-msgid "The Bejerman snapshot status is only updated by a refresh."
+msgid ""
+"The collection connector is not set up yet.\n"
+"\n"
+"Choose its type and complete its connection data in the collection settings."
 msgstr ""
 
 #. module: collection_connector_bejerman
 #. odoo-python
-#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
-msgid "The collection connector is not configured."
+#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
+msgid "The commission must be a percentage between 0 and 100."
 msgstr ""
 
 #. module: collection_connector_bejerman
@@ -849,33 +833,54 @@ msgstr ""
 #. odoo-python
 #: code:addons/collection_connector_bejerman/models/collection_connector.py:0
 msgid ""
-"The customer debt is out of date: the last Bejerman update is older than "
-"%(hours)s hours. Ask a collections manager to check the Bejerman connection."
+"The customer debt is out of date: the last Bejerman update is older than %(hours)s hours.\n"
+"\n"
+"Ask a Collections Manager to check the Bejerman connection and refresh the debt."
 msgstr ""
 
 #. module: collection_connector_bejerman
 #. odoo-python
 #: code:addons/collection_connector_bejerman/models/collection_connector.py:0
-msgid "The maximum debt age must be at least one hour."
-msgstr ""
-
-#. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
-msgid "The phone is already used by another enabled seller."
+msgid ""
+"The debt could not be updated because Bejerman did not return it correctly. The previous debt was kept.\n"
+"\n"
+"Use the Test Connection button to find the problem, then refresh the debt again."
 msgstr ""
 
 #. module: collection_connector_bejerman
 #. odoo-python
 #: code:addons/collection_connector_bejerman/models/collection_connector.py:0
-#: code:addons/collection_connector_bejerman/models/collection_connector_bejerman_seller.py:0
-msgid "The requested connector operation is not available."
+msgid ""
+"The debt update status cannot be edited because each update records it.\n"
+"\n"
+"Use the Refresh Debt button to update it."
+msgstr ""
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
+msgid ""
+"The maximum debt age is too short: with less than one hour, no debt would be shown.\n"
+"\n"
+"Enter one hour or more."
 msgstr ""
 
 #. module: collection_connector_bejerman
 #. odoo-python
 #: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
-msgid "The seller must be an internal user."
+msgid ""
+"The new user has no name.\n"
+"\n"
+"Enter the seller's name to create the user."
+msgstr ""
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
+msgid ""
+"The seller needs a valid phone because the agent recognises sellers by it.\n"
+"\n"
+"Enter a mobile number with its area code."
 msgstr ""
 
 #. module: collection_connector_bejerman
@@ -885,19 +890,76 @@ msgstr ""
 
 #. module: collection_connector_bejerman
 #. odoo-python
+#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
+msgid ""
+"The user cannot be created because login %(login)s already exists.\n"
+"\n"
+"Choose that user as an existing user instead."
+msgstr ""
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
+msgid ""
+"This connector cannot read debts because the standard Bejerman profile has no debt source.\n"
+"\n"
+"Choose the customer's own Bejerman profile in the connector settings."
+msgstr ""
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
 #: code:addons/collection_connector_bejerman/models/collection_connector_bejerman_seller.py:0
-msgid "This seller is not enabled."
+msgid ""
+"This connector does not support that operation.\n"
+"\n"
+"Check the connector type in the collection settings."
+msgstr ""
+
+#. module: collection_connector_bejerman
+#: model:ir.model.constraint,message:collection_connector_bejerman.constraint_collection_connector_bejerman_debt_connector_invoice_uniq
+msgid ""
+"This document is already loaded for this connector.\n"
+"\n"
+"Use the existing document."
 msgstr ""
 
 #. module: collection_connector_bejerman
 #. odoo-python
 #: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
-msgid "This user is already bound to seller %(code)s."
+msgid ""
+"This phone is already used by another enabled seller: %(seller)s.\n"
+"\n"
+"Enter a different phone, or disable that seller first."
 msgstr ""
 
 #. module: collection_connector_bejerman
-#: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_debt_list
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector_bejerman_seller.py:0
+msgid "This seller is already disabled, so nothing was changed."
+msgstr ""
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
+msgid ""
+"This user cannot be a seller because it is not an internal user.\n"
+"\n"
+"Choose an internal user."
+msgstr ""
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
+msgid ""
+"This user is already linked to seller %(code)s, and each user can be linked to only one seller.\n"
+"\n"
+"Choose another user."
+msgstr ""
+
+#. module: collection_connector_bejerman
 #: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_customer_list
+#: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_debt_list
 msgid "Total"
 msgstr ""
 
@@ -954,6 +1016,43 @@ msgstr ""
 #. odoo-python
 #: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
 msgid ""
-"You cannot change the phone of %(user)s. An administrator must set it on the"
-" user's contact, then enable the seller again."
+"You do not have permission to change the phone of %(user)s.\n"
+"\n"
+"Ask an administrator to set it on the user's contact, then enable the seller again."
+msgstr ""
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
+msgid "at least one attempt is required."
+msgstr ""
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
+msgid "the WS URL has no server name."
+msgstr ""
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
+msgid "the WS URL must start with https."
+msgstr ""
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
+msgid "the WS URL uses HTTP, and insecure connections are not allowed."
+msgstr ""
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
+msgid "the certificate file cannot be read."
+msgstr ""
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
+msgid "the time limit must be greater than zero."
 msgstr ""

@@ -75,11 +75,22 @@ class CollectionConnectorBejermanSellerEnable(models.TransientModel):
         normalize = self.env["muk_mcp.mixin"]._collection_normalize_ar_mobile
         needle = normalize(self.phone)
         if not needle:
-            raise UserError(_("A seller phone is required."))
+            raise UserError(
+                _(
+                    "The seller needs a valid phone because the agent recognises "
+                    "sellers by it.\n\n"
+                    "Enter a mobile number with its area code."
+                )
+            )
         for other in company.enabled_seller_ids - user:
             if normalize(other.phone) == needle:
                 raise UserError(
-                    _("The phone is already used by another enabled seller.")
+                    _(
+                        "This phone is already used by another enabled seller: "
+                        "%(seller)s.\n\n"
+                        "Enter a different phone, or disable that seller first.",
+                        seller=other.display_name,
+                    )
                 )
         return needle
 
@@ -89,7 +100,12 @@ class CollectionConnectorBejermanSellerEnable(models.TransientModel):
         if self.user_mode == "new":
             name = (self.new_user_name or "").strip()
             if not name:
-                raise UserError(_("A name is required to create the user."))
+                raise UserError(
+                    _(
+                        "The new user has no name.\n\n"
+                        "Enter the seller's name to create the user."
+                    )
+                )
             login = company._collection_connector_seller_login(seller.seller_code)
             taken = (
                 self.env["res.users"]
@@ -100,22 +116,35 @@ class CollectionConnectorBejermanSellerEnable(models.TransientModel):
             if taken:
                 raise UserError(
                     _(
-                        "A user with login %(login)s already exists. "
-                        "Pick it as an existing user instead.",
+                        "The user cannot be created because login %(login)s already "
+                        "exists.\n\n"
+                        "Choose that user as an existing user instead.",
                         login=login,
                     )
                 )
             return None
         user = self.user_id
         if not user:
-            raise UserError(_("Pick the user to enable."))
+            raise UserError(
+                _(
+                    "No user was chosen for this seller.\n\n"
+                    "Choose the Odoo user to enable."
+                )
+            )
         if user.share:
-            raise UserError(_("The seller must be an internal user."))
+            raise UserError(
+                _(
+                    "This user cannot be a seller because it is not an internal "
+                    "user.\n\n"
+                    "Choose an internal user."
+                )
+            )
         if company not in user.sudo().company_ids:
             raise UserError(
                 _(
-                    "%(user)s does not belong to %(company)s. An administrator must "
-                    "give the user access to the company before it can be enabled.",
+                    "%(user)s cannot be enabled because they have no access to "
+                    "%(company)s.\n\n"
+                    "Ask an administrator to give them access to the company.",
                     user=user.display_name,
                     company=company.display_name,
                 )
@@ -139,8 +168,10 @@ class CollectionConnectorBejermanSellerEnable(models.TransientModel):
         except AccessError:
             raise UserError(
                 _(
-                    "You cannot change the phone of %(user)s. An administrator must "
-                    "set it on the user's contact, then enable the seller again.",
+                    "You do not have permission to change the phone of "
+                    "%(user)s.\n\n"
+                    "Ask an administrator to set it on the user's contact, then "
+                    "enable the seller again.",
                     user=user.display_name,
                 )
             ) from None
@@ -152,7 +183,7 @@ class CollectionConnectorBejermanSellerEnable(models.TransientModel):
         connector = seller.connector_id
         company = connector.company_id.sudo()
         if not 0 <= self.commission_percent <= 100:
-            raise UserError(_("Commission percent must be between 0 and 100."))
+            raise UserError(_("The commission must be a percentage between 0 and 100."))
         user = self._resolve_user(company, seller)
         self._checked_phone(company, user or self.env["res.users"])
         code = seller.seller_code
@@ -169,7 +200,9 @@ class CollectionConnectorBejermanSellerEnable(models.TransientModel):
             if other:
                 raise UserError(
                     _(
-                        "This user is already bound to seller %(code)s.",
+                        "This user is already linked to seller %(code)s, and each "
+                        "user can be linked to only one seller.\n\n"
+                        "Choose another user.",
                         code=other.external_seller_id,
                     )
                 )

@@ -36,9 +36,13 @@ _SECRETS = (
     "SOAP",
 )
 _LOGIN_MSG = (
-    "Bejerman rejected the login. Check the user, password, company and workstation."
+    "Bejerman rejected the login.\n\nCheck the user, password, company and workstation."
 )
-_CUSTOMERS_MSG = "Connected to Bejerman, but the customer list could not be read."
+_CUSTOMERS_MSG = (
+    "Bejerman accepted the login, but the customer list could "
+    "not be read.\n\n"
+    "Check that the Bejerman user is allowed to read customers."
+)
 
 
 class TestBejermanTestConnection(BejermanTestMixin, TransactionCase):
@@ -68,8 +72,9 @@ class TestBejermanTestConnection(BejermanTestMixin, TransactionCase):
             message = self._fail_message(connector)
         self.assertEqual(
             message,
-            "The Bejerman connector is not configured. "
-            "Missing settings: Bejerman WS URL, Bejerman Password.",
+            "The Bejerman connector cannot connect because these settings are "
+            "missing:\n- Bejerman WS URL\n- Bejerman Password\n\n"
+            "Complete them in the connector settings and try again.",
         )
         mock_post.assert_not_called()
 
@@ -82,7 +87,8 @@ class TestBejermanTestConnection(BejermanTestMixin, TransactionCase):
         self.assertEqual(
             message,
             "The Bejerman settings are not valid: "
-            "HTTP requires bejerman_allow_insecure.",
+            "the WS URL uses HTTP, and insecure connections are not allowed.\n\n"
+            "Correct that setting and try again.",
         )
         self.assertNotIn("leaky-ws", message)
         mock_post.assert_not_called()
@@ -103,7 +109,7 @@ class TestBejermanTestConnection(BejermanTestMixin, TransactionCase):
             message = self._fail_message(connector)
         self.assertEqual(
             message,
-            f"Could not reach the Bejerman server at {_HOST}. "
+            f"The Bejerman server at {_HOST} could not be reached.\n\n"
             "Check the WS URL, the network connection and the certificate settings.",
         )
         self.assertNotIn("Bejerman-SDK-WS", message)

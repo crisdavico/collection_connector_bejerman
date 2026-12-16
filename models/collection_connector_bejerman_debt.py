@@ -58,7 +58,8 @@ class CollectionConnectorBejermanDebt(models.Model):
 
     _connector_invoice_uniq = models.Constraint(
         "UNIQUE(connector_id, external_invoice_id)",
-        "External invoice id must be unique per connector.",
+        "This document is already loaded for this connector.\n\n"
+        "Use the existing document.",
     )
     _connector_customer_idx = models.Index("(connector_id, customer_code)")
 
