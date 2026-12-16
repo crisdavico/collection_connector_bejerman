@@ -54,7 +54,8 @@ class CollectionConnectorBejermanSeller(models.Model):
 
     _connector_code_uniq = models.Constraint(
         "UNIQUE(connector_id, seller_code)",
-        "Seller code must be unique per connector.",
+        "Another seller of this connector already has this code.\n\n"
+        "Use the existing seller.",
     )
 
     @api.depends(
@@ -81,12 +82,19 @@ class CollectionConnectorBejermanSeller(models.Model):
         user = self.env.user
         if not any(user.has_group(group) for group in _MANAGE_GROUPS):
             raise AccessError(
-                _("Only administrators and Collections Managers can do this.")
+                _(
+                    "Only administrators and Collections Managers can manage the "
+                    "Bejerman sellers.\n\n"
+                    "Ask one of them to do it."
+                )
             )
         for seller in self:
             if seller.connector_id.type != "bejerman":
                 raise UserError(
-                    _("The requested connector operation is not available.")
+                    _(
+                        "This connector does not support that operation.\n\n"
+                        "Check the connector type in the collection settings."
+                    )
                 )
 
     def action_bejerman_enable_seller(self):
@@ -107,7 +115,9 @@ class CollectionConnectorBejermanSeller(models.Model):
         self.ensure_one()
         self._bejerman_check_manage()
         if not self.is_enabled:
-            raise UserError(_("This seller is not enabled."))
+            raise UserError(
+                _("This seller is already disabled, so nothing was changed.")
+            )
         # Elevation is limited to removing one bound user from this company.
         self.connector_id.company_id.sudo().write(
             {"enabled_seller_ids": [Command.unlink(self.user_id.id)]}

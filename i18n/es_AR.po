@@ -26,33 +26,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
 msgid ""
-"%(user)s does not belong to %(company)s. An administrator must give the user"
-" access to the company before it can be enabled."
+"%(user)s cannot be enabled because they have no access to %(company)s.\n"
+"\n"
+"Ask an administrator to give them access to the company."
 msgstr ""
-"%(user)s no pertenece a %(company)s. Un administrador debe darle acceso a la"
-" empresa antes de que pueda habilitarse."
-
-#. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
-msgid "A name is required to create the user."
-msgstr "Se requiere un nombre para crear el usuario."
-
-#. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
-msgid "A seller phone is required."
-msgstr "Se requiere el teléfono del vendedor."
-
-#. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
-msgid ""
-"A user with login %(login)s already exists. Pick it as an existing user "
-"instead."
-msgstr ""
-"Ya existe un usuario con el inicio de sesión %(login)s. Selecciónelo como "
-"usuario existente."
+"%(user)s no puede habilitarse porque no tiene acceso a %(company)s.\n"
+"\n"
+"Solicite a un administrador que le dé acceso a la empresa."
 
 #. module: collection_connector_bejerman
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector__message_needaction
@@ -88,6 +68,28 @@ msgstr "Permitir HTTP/TLS inseguro con Bejerman"
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_debt__amount
 msgid "Amount"
 msgstr "Importe"
+
+#. module: collection_connector_bejerman
+#: model:ir.model.constraint,message:collection_connector_bejerman.constraint_collection_connector_bejerman_customer_connector_code_uniq
+msgid ""
+"Another customer of this connector already has this code.\n"
+"\n"
+"Use the existing customer."
+msgstr ""
+"Otro cliente de este conector ya tiene este código.\n"
+"\n"
+"Use el cliente existente."
+
+#. module: collection_connector_bejerman
+#: model:ir.model.constraint,message:collection_connector_bejerman.constraint_collection_connector_bejerman_seller_connector_code_uniq
+msgid ""
+"Another seller of this connector already has this code.\n"
+"\n"
+"Use the existing seller."
+msgstr ""
+"Otro vendedor de este conector ya tiene este código.\n"
+"\n"
+"Use el vendedor existente."
 
 #. module: collection_connector_bejerman
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector__message_attachment_count
@@ -202,8 +204,26 @@ msgstr "Puesto de trabajo de Bejerman"
 #. module: collection_connector_bejerman
 #. odoo-python
 #: code:addons/collection_connector_bejerman/models/collection_connector.py:0
-msgid "Bejerman answered, but the session could not be closed."
-msgstr "Bejerman respondió, pero no se pudo cerrar la sesión."
+msgid ""
+"Bejerman accepted the login, but the customer list could not be read.\n"
+"\n"
+"Check that the Bejerman user is allowed to read customers."
+msgstr ""
+"Bejerman aceptó el inicio de sesión, pero no se pudo leer la lista de clientes.\n"
+"\n"
+"Verifique que el usuario de Bejerman tenga permiso para leer clientes."
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
+msgid ""
+"Bejerman answered, but the session could not be closed.\n"
+"\n"
+"Try again in a few minutes."
+msgstr ""
+"Bejerman respondió, pero no se pudo cerrar la sesión.\n"
+"\n"
+"Intente nuevamente en unos minutos."
 
 #. module: collection_connector_bejerman
 #: model:ir.model.fields.selection,name:collection_connector_bejerman.selection__collection_connector__bejerman_last_failure_reason__erp
@@ -214,11 +234,13 @@ msgstr "Bejerman rechazó la solicitud"
 #. odoo-python
 #: code:addons/collection_connector_bejerman/models/collection_connector.py:0
 msgid ""
-"Bejerman rejected the login. Check the user, password, company and "
-"workstation."
+"Bejerman rejected the login.\n"
+"\n"
+"Check the user, password, company and workstation."
 msgstr ""
-"Bejerman rechazó el inicio de sesión. Verifique el usuario, la contraseña, "
-"la empresa y el puesto de trabajo."
+"Bejerman rechazó el inicio de sesión.\n"
+"\n"
+"Verifique el usuario, la contraseña, la empresa y el puesto de trabajo."
 
 #. module: collection_connector_bejerman
 #: model:mail.activity.type,name:collection_connector_bejerman.mail_activity_type_bejerman_sync_failed
@@ -252,24 +274,12 @@ msgid "Commission %"
 msgstr "Comisión %"
 
 #. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
-msgid "Commission percent must be between 0 and 100."
-msgstr "El porcentaje de comisión debe estar entre 0 y 100."
-
-#. module: collection_connector_bejerman
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_customer__company_id
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_debt__company_id
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_seller__company_id
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_seller_enable__company_id
 msgid "Company"
 msgstr "Empresa"
-
-#. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
-msgid "Connected to Bejerman, but the customer list could not be read."
-msgstr "Se conectó con Bejerman, pero no se pudo leer la lista de clientes."
 
 #. module: collection_connector_bejerman
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_customer__connector_id
@@ -282,16 +292,6 @@ msgstr "Conector"
 #: model:ir.model.fields.selection,name:collection_connector_bejerman.selection__collection_connector__bejerman_last_failure_reason__connection
 msgid "Could not reach the Bejerman server"
 msgstr "No se pudo conectar con el servidor de Bejerman"
-
-#. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
-msgid ""
-"Could not reach the Bejerman server at %(host)s. Check the WS URL, the "
-"network connection and the certificate settings."
-msgstr ""
-"No se pudo conectar con el servidor de Bejerman en %(host)s. Verifique la "
-"URL del WS, la conexión de red y la configuración de certificados."
 
 #. module: collection_connector_bejerman
 #: model:ir.model.fields.selection,name:collection_connector_bejerman.selection__collection_connector_bejerman_seller_enable__user_mode__new
@@ -344,11 +344,6 @@ msgstr "Código de cliente"
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_debt__customer_name
 msgid "Customer Name"
 msgstr "Nombre del cliente"
-
-#. module: collection_connector_bejerman
-#: model:ir.model.constraint,message:collection_connector_bejerman.constraint_collection_connector_bejerman_customer_connector_code_uniq
-msgid "Customer code must be unique per connector."
-msgstr "El código de cliente debe ser único por conector."
 
 #. module: collection_connector_bejerman
 #: model_terms:ir.actions.act_window,help:collection_connector_bejerman.action_bejerman_customer
@@ -448,11 +443,6 @@ msgstr "Usuario existente"
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_debt__external_invoice_id
 msgid "External Invoice"
 msgstr "Factura externa"
-
-#. module: collection_connector_bejerman
-#: model:ir.model.constraint,message:collection_connector_bejerman.constraint_collection_connector_bejerman_debt_connector_invoice_uniq
-msgid "External invoice id must be unique per connector."
-msgstr "El id de factura externa debe ser único por conector."
 
 #. module: collection_connector_bejerman
 #: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_collection_connector_form_bejerman
@@ -644,6 +634,18 @@ msgid "No debt in the Bejerman snapshot"
 msgstr "No hay deuda en la instantánea de Bejerman"
 
 #. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
+msgid ""
+"No user was chosen for this seller.\n"
+"\n"
+"Choose the Odoo user to enable."
+msgstr ""
+"No se eligió un usuario para este vendedor.\n"
+"\n"
+"Elija el usuario de Odoo que desea habilitar."
+
+#. module: collection_connector_bejerman
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_debt__number
 msgid "Number"
 msgstr "Número"
@@ -676,10 +678,14 @@ msgstr "Usuario de Odoo"
 #. module: collection_connector_bejerman
 #. odoo-python
 #: code:addons/collection_connector_bejerman/models/collection_connector_bejerman_seller.py:0
-msgid "Only administrators and Collections Managers can do this."
+msgid ""
+"Only administrators and Collections Managers can manage the Bejerman sellers.\n"
+"\n"
+"Ask one of them to do it."
 msgstr ""
-"Solo los administradores del sistema y los administradores de Cobranzas "
-"pueden realizar esta acción."
+"Solo los administradores del sistema y los administradores de Cobranzas pueden administrar los vendedores de Bejerman.\n"
+"\n"
+"Solicítelo a uno de ellos."
 
 #. module: collection_connector_bejerman
 #: model_terms:ir.actions.act_window,help:collection_connector_bejerman.action_bejerman_debt
@@ -697,12 +703,6 @@ msgstr "Vencida"
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_seller_enable__phone
 msgid "Phone"
 msgstr "Teléfono"
-
-#. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
-msgid "Pick the user to enable."
-msgstr "Seleccione el usuario a habilitar."
 
 #. module: collection_connector_bejerman
 #: model:ir.model.fields.selection,name:collection_connector_bejerman.selection__collection_connector_bejerman_debt__document_kind__quotation
@@ -752,6 +752,7 @@ msgstr "Buscar deuda de Bejerman"
 #. module: collection_connector_bejerman
 #: model:ir.model.fields,field_description:collection_connector_bejerman.field_collection_connector_bejerman_seller_enable__seller_id
 #: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_customer_search
+#: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_debt_search
 msgid "Seller"
 msgstr "Vendedor"
 
@@ -768,11 +769,6 @@ msgstr "Código de vendedor"
 msgid "Seller WhatsApp number, written on the user's partner."
 msgstr ""
 "Número de WhatsApp del vendedor, que se guarda en el contacto del usuario."
-
-#. module: collection_connector_bejerman
-#: model:ir.model.constraint,message:collection_connector_bejerman.constraint_collection_connector_bejerman_seller_connector_code_uniq
-msgid "Seller code must be unique per connector."
-msgstr "El código de vendedor debe ser único por conector."
 
 #. module: collection_connector_bejerman
 #: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_collection_connector_form_bejerman
@@ -806,30 +802,15 @@ msgstr "No se pudo leer la respuesta de Bejerman"
 #. odoo-python
 #: code:addons/collection_connector_bejerman/models/collection_connector.py:0
 msgid ""
-"The Bejerman connector has no debt source. Choose the Bejerman profile of "
-"its customer."
+"The Bejerman connector cannot connect because these settings are missing:\n"
+"%(settings)s\n"
+"\n"
+"Complete them in the connector settings and try again."
 msgstr ""
-"El conector de Bejerman no tiene origen de deuda. Elija el perfil de "
-"Bejerman de su cliente."
-
-#. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
-msgid ""
-"The Bejerman connector is not configured. Missing settings: %(settings)s."
-msgstr ""
-"El conector de Bejerman no está configurado. Faltan los parámetros: "
-"%(settings)s."
-
-#. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
-msgid ""
-"The Bejerman debt snapshot could not be refreshed. The previous snapshot was"
-" kept."
-msgstr ""
-"No se pudo actualizar la instantánea de deuda de Bejerman. Se conservó la "
-"instantánea anterior."
+"El conector de Bejerman no puede conectarse porque faltan estos parámetros:\n"
+"%(settings)s\n"
+"\n"
+"Complételos en la configuración del conector e intente nuevamente."
 
 #. module: collection_connector_bejerman
 #: model:mail.activity.type,summary:collection_connector_bejerman.mail_activity_type_bejerman_sync_failed
@@ -851,6 +832,18 @@ msgstr ""
 "servidor de Bejerman, y luego use Actualizar deuda."
 
 #. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
+msgid ""
+"The Bejerman server at %(host)s could not be reached.\n"
+"\n"
+"Check the WS URL, the network connection and the certificate settings."
+msgstr ""
+"No se pudo conectar con el servidor de Bejerman en %(host)s.\n"
+"\n"
+"Verifique la URL del WS, la conexión de red y la configuración de certificados."
+
+#. module: collection_connector_bejerman
 #: model:ir.model.fields.selection,name:collection_connector_bejerman.selection__collection_connector__bejerman_last_failure_reason__timeout
 msgid "The Bejerman server took too long"
 msgstr "El servidor de Bejerman tardó demasiado"
@@ -858,22 +851,32 @@ msgstr "El servidor de Bejerman tardó demasiado"
 #. module: collection_connector_bejerman
 #. odoo-python
 #: code:addons/collection_connector_bejerman/models/collection_connector.py:0
-msgid "The Bejerman settings are not valid: %(reason)s."
-msgstr "La configuración de Bejerman no es válida: %(reason)s."
-
-#. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
-msgid "The Bejerman snapshot status is only updated by a refresh."
+msgid ""
+"The Bejerman settings are not valid: %(reason)s\n"
+"\n"
+"Correct that setting and try again."
 msgstr ""
-"El estado de la instantánea de Bejerman solo lo modifica una actualización "
-"de deuda."
+"La configuración de Bejerman no es válida: %(reason)s\n"
+"\n"
+"Corrija ese parámetro e intente nuevamente."
 
 #. module: collection_connector_bejerman
 #. odoo-python
 #: code:addons/collection_connector_bejerman/models/collection_connector.py:0
-msgid "The collection connector is not configured."
-msgstr "El conector de cobranzas no está configurado."
+msgid ""
+"The collection connector is not set up yet.\n"
+"\n"
+"Choose its type and complete its connection data in the collection settings."
+msgstr ""
+"El conector de cobranzas todavía no está configurado.\n"
+"\n"
+"Elija su tipo y complete los datos de conexión en la configuración de Cobranzas."
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
+msgid "The commission must be a percentage between 0 and 100."
+msgstr "La comisión debe ser un porcentaje entre 0 y 100."
 
 #. module: collection_connector_bejerman
 #: model:ir.model.fields.selection,name:collection_connector_bejerman.selection__collection_connector__bejerman_last_failure_reason__configuration
@@ -884,37 +887,73 @@ msgstr "El conector no está configurado"
 #. odoo-python
 #: code:addons/collection_connector_bejerman/models/collection_connector.py:0
 msgid ""
-"The customer debt is out of date: the last Bejerman update is older than "
-"%(hours)s hours. Ask a collections manager to check the Bejerman connection."
+"The customer debt is out of date: the last Bejerman update is older than %(hours)s hours.\n"
+"\n"
+"Ask a Collections Manager to check the Bejerman connection and refresh the debt."
 msgstr ""
-"La deuda del cliente está desactualizada: la última actualización de "
-"Bejerman tiene más de %(hours)s horas. Solicite a un administrador de "
-"Cobranzas que verifique la conexión con Bejerman."
+"La deuda del cliente está desactualizada: la última actualización de Bejerman tiene más de %(hours)s horas.\n"
+"\n"
+"Solicite a un administrador de Cobranzas que verifique la conexión con Bejerman y actualice la deuda."
 
 #. module: collection_connector_bejerman
 #. odoo-python
 #: code:addons/collection_connector_bejerman/models/collection_connector.py:0
-msgid "The maximum debt age must be at least one hour."
-msgstr "La antigüedad máxima de la deuda debe ser de al menos una hora."
-
-#. module: collection_connector_bejerman
-#. odoo-python
-#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
-msgid "The phone is already used by another enabled seller."
-msgstr "El teléfono ya lo usa otro vendedor habilitado."
+msgid ""
+"The debt could not be updated because Bejerman did not return it correctly. The previous debt was kept.\n"
+"\n"
+"Use the Test Connection button to find the problem, then refresh the debt again."
+msgstr ""
+"No se pudo actualizar la deuda porque Bejerman no la devolvió correctamente. Se conservó la deuda anterior.\n"
+"\n"
+"Use el botón Probar conexión para encontrar el problema y luego actualice la deuda nuevamente."
 
 #. module: collection_connector_bejerman
 #. odoo-python
 #: code:addons/collection_connector_bejerman/models/collection_connector.py:0
-#: code:addons/collection_connector_bejerman/models/collection_connector_bejerman_seller.py:0
-msgid "The requested connector operation is not available."
-msgstr "La operación solicitada del conector no está disponible."
+msgid ""
+"The debt update status cannot be edited because each update records it.\n"
+"\n"
+"Use the Refresh Debt button to update it."
+msgstr ""
+"El estado de la actualización de deuda no puede editarse porque lo registra cada actualización.\n"
+"\n"
+"Use el botón Actualizar deuda para actualizarlo."
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
+msgid ""
+"The maximum debt age is too short: with less than one hour, no debt would be shown.\n"
+"\n"
+"Enter one hour or more."
+msgstr ""
+"La antigüedad máxima de la deuda es demasiado corta: con menos de una hora no se mostraría ninguna deuda.\n"
+"\n"
+"Ingrese una hora o más."
 
 #. module: collection_connector_bejerman
 #. odoo-python
 #: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
-msgid "The seller must be an internal user."
-msgstr "El vendedor debe ser un usuario interno."
+msgid ""
+"The new user has no name.\n"
+"\n"
+"Enter the seller's name to create the user."
+msgstr ""
+"El usuario nuevo no tiene nombre.\n"
+"\n"
+"Ingrese el nombre del vendedor para crear el usuario."
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
+msgid ""
+"The seller needs a valid phone because the agent recognises sellers by it.\n"
+"\n"
+"Enter a mobile number with its area code."
+msgstr ""
+"El vendedor necesita un teléfono válido porque el agente reconoce a los vendedores por él.\n"
+"\n"
+"Ingrese un celular con su código de área."
 
 #. module: collection_connector_bejerman
 #: model:ir.model.fields.selection,name:collection_connector_bejerman.selection__collection_connector__bejerman_last_failure_reason__storage
@@ -923,19 +962,97 @@ msgstr "No se pudo guardar la instantánea"
 
 #. module: collection_connector_bejerman
 #. odoo-python
+#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
+msgid ""
+"The user cannot be created because login %(login)s already exists.\n"
+"\n"
+"Choose that user as an existing user instead."
+msgstr ""
+"El usuario no puede crearse porque el inicio de sesión %(login)s ya existe.\n"
+"\n"
+"Elija ese usuario como usuario existente."
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
+msgid ""
+"This connector cannot read debts because the standard Bejerman profile has no debt source.\n"
+"\n"
+"Choose the customer's own Bejerman profile in the connector settings."
+msgstr ""
+"Este conector no puede leer deudas porque el perfil estándar de Bejerman no tiene origen de deuda.\n"
+"\n"
+"Elija el perfil de Bejerman propio del cliente en la configuración del conector."
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
 #: code:addons/collection_connector_bejerman/models/collection_connector_bejerman_seller.py:0
-msgid "This seller is not enabled."
-msgstr "Este vendedor no está habilitado."
+msgid ""
+"This connector does not support that operation.\n"
+"\n"
+"Check the connector type in the collection settings."
+msgstr ""
+"Este conector no admite esa operación.\n"
+"\n"
+"Verifique el tipo de conector en la configuración de Cobranzas."
+
+#. module: collection_connector_bejerman
+#: model:ir.model.constraint,message:collection_connector_bejerman.constraint_collection_connector_bejerman_debt_connector_invoice_uniq
+msgid ""
+"This document is already loaded for this connector.\n"
+"\n"
+"Use the existing document."
+msgstr ""
+"Este documento ya está cargado en este conector.\n"
+"\n"
+"Use el documento existente."
 
 #. module: collection_connector_bejerman
 #. odoo-python
 #: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
-msgid "This user is already bound to seller %(code)s."
-msgstr "Este usuario ya está vinculado al vendedor %(code)s."
+msgid ""
+"This phone is already used by another enabled seller: %(seller)s.\n"
+"\n"
+"Enter a different phone, or disable that seller first."
+msgstr ""
+"Este teléfono ya lo usa otro vendedor habilitado: %(seller)s.\n"
+"\n"
+"Ingrese un teléfono distinto o deshabilite primero a ese vendedor."
 
 #. module: collection_connector_bejerman
-#: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_debt_list
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector_bejerman_seller.py:0
+msgid "This seller is already disabled, so nothing was changed."
+msgstr "Este vendedor ya está deshabilitado, por lo que no se modificó nada."
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
+msgid ""
+"This user cannot be a seller because it is not an internal user.\n"
+"\n"
+"Choose an internal user."
+msgstr ""
+"Este usuario no puede ser vendedor porque no es un usuario interno.\n"
+"\n"
+"Elija un usuario interno."
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
+msgid ""
+"This user is already linked to seller %(code)s, and each user can be linked to only one seller.\n"
+"\n"
+"Choose another user."
+msgstr ""
+"Este usuario ya está vinculado al vendedor %(code)s, y cada usuario puede vincularse a un solo vendedor.\n"
+"\n"
+"Elija otro usuario."
+
+#. module: collection_connector_bejerman
 #: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_customer_list
+#: model_terms:ir.ui.view,arch_db:collection_connector_bejerman.view_bejerman_debt_list
 msgid "Total"
 msgstr ""
 
@@ -998,8 +1115,47 @@ msgstr "Con crédito"
 #. odoo-python
 #: code:addons/collection_connector_bejerman/wizard/collection_connector_bejerman_seller_enable.py:0
 msgid ""
-"You cannot change the phone of %(user)s. An administrator must set it on the"
-" user's contact, then enable the seller again."
+"You do not have permission to change the phone of %(user)s.\n"
+"\n"
+"Ask an administrator to set it on the user's contact, then enable the seller again."
 msgstr ""
-"No puede cambiar el teléfono de %(user)s. Un administrador debe cargarlo en "
-"el contacto del usuario; luego habilite el vendedor nuevamente."
+"No tiene permiso para cambiar el teléfono de %(user)s.\n"
+"\n"
+"Solicite a un administrador que lo cargue en el contacto del usuario y luego habilite el vendedor nuevamente."
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
+msgid "at least one attempt is required."
+msgstr "se requiere al menos un intento."
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
+msgid "the WS URL has no server name."
+msgstr "la URL del WS no tiene nombre de servidor."
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
+msgid "the WS URL must start with https."
+msgstr "la URL del WS debe empezar con https."
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
+msgid "the WS URL uses HTTP, and insecure connections are not allowed."
+msgstr ""
+"la URL del WS usa HTTP y las conexiones inseguras no están permitidas."
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
+msgid "the certificate file cannot be read."
+msgstr "no se puede leer el archivo de certificados."
+
+#. module: collection_connector_bejerman
+#. odoo-python
+#: code:addons/collection_connector_bejerman/models/collection_connector.py:0
+msgid "the time limit must be greater than zero."
+msgstr "el tiempo límite debe ser mayor que cero."

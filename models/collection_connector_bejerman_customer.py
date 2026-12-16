@@ -43,6 +43,7 @@ class CollectionConnectorBejermanCustomer(models.Model):
 
     _connector_code_uniq = models.Constraint(
         "UNIQUE(connector_id, customer_code)",
-        "Customer code must be unique per connector.",
+        "Another customer of this connector already has this code.\n\n"
+        "Use the existing customer.",
     )
     _connector_identification_idx = models.Index("(connector_id, identification)")

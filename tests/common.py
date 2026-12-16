@@ -108,14 +108,26 @@ _CIERRE_OK = """\
 """
 
 
-_UNAVAILABLE = "The requested connector operation is not available."
-_NOT_CONFIGURED = "The collection connector is not configured."
+_UNAVAILABLE = (
+    "This connector does not support that operation.\n\n"
+    "Check the connector type in the collection settings."
+)
+_NOT_CONFIGURED = (
+    "The collection connector is not set up yet.\n\n"
+    "Choose its type and complete its connection data in the "
+    "collection settings."
+)
 _REFRESH_FAILED = (
-    "The Bejerman debt snapshot could not be refreshed. The previous snapshot was kept."
+    "The debt could not be updated because Bejerman did not "
+    "return it correctly. The previous debt was kept.\n\n"
+    "Use the Test Connection button to find the problem, then "
+    "refresh the debt again."
 )
 _NO_DEBT_SOURCE = (
-    "The Bejerman connector has no debt source. "
-    "Choose the Bejerman profile of its customer."
+    "This connector cannot read debts because the standard "
+    "Bejerman profile has no debt source.\n\n"
+    "Choose the customer's own Bejerman profile in the connector "
+    "settings."
 )
 _BEJERMAN_CONFIG_FIELDS = (
     "bejerman_ws_url",
